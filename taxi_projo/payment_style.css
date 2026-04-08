@@ -1,0 +1,79 @@
+/* Payment & Rating Card Styles */
+.completion-card {
+    /* These colors will change based on the body class */
+    background: var(--card-bg, #ffffff); 
+    color: var(--text-main, #333);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 2px solid var(--primary, #f1c40f); /* Royal Gold Border */
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Light Mode Defaults (if variables aren't defined elsewhere) */
+body.light-theme .completion-card {
+    --card-bg: #ffffff;
+    --text-main: #00162d;
+}
+
+/* Dark Mode Overrides */
+body.dark-theme .completion-card {
+    --card-bg: #001f3f; /* Deep Royal Blue */
+    --text-main: #ffffff;
+}
+
+.confetti-icon {
+    font-size: 3rem;
+    color: #f1c40f; /* Gold checkmark */
+    margin-bottom: 15px;
+}
+
+.fare-breakdown {
+    background: rgba(128, 128, 128, 0.1); /* Subtle transparent gray */
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px dashed var(--primary);
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary); /* Gold Price */
+}
+
+.stars {
+    margin: 15px 0;
+    font-size: 1.8rem;
+    color: #f1c40f;
+    cursor: pointer;
+}
+
+.pay-btn {
+    background: #27ae60; /* M-Pesa Green */
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.pay-btn:hover {
+    background: #2ecc71;
+    transform: scale(1.02);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

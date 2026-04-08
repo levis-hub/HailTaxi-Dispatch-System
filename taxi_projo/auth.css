@@ -1,0 +1,143 @@
+/* auth.css - Fluid & Mobile Optimized */
+
+:root {
+    --taxi-yellow: #f1c40f;
+    --deep-blue: #001c3d;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --text-light: #ecf0f1;
+}
+
+body {
+    margin: 0;
+    /* FLUID PADDING: 40px on desktop, shrinks on mobile */
+    padding: clamp(20px, 5vh, 40px) 15px; 
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #002b5c, #000b1a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+
+.auth-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    /* FLUID INTERNAL PADDING */
+    padding: clamp(20px, 5vw, 35px); 
+    width: 100%;
+    max-width: 420px; 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+}
+
+h2 {
+    color: var(--taxi-yellow);
+    text-transform: uppercase;
+    margin: 0 0 5px 0;
+    font-size: clamp(1.2rem, 4vw, 1.5rem); /* Text scales with screen */
+}
+
+.subtitle {
+    color: #bdc3c7;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.input-group {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--taxi-yellow);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* TOUCH-FRIENDLY INPUTS */
+input, select {
+    width: 100%;
+    /* Slightly taller for easier tapping on mobile */
+    padding: 12px; 
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px; /* Prevents iOS from auto-zooming on focus */
+    box-sizing: border-box;
+    appearance: none; /* Clean look for select dropdowns */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--taxi-yellow);
+    box-shadow: 0 0 8px rgba(241, 196, 15, 0.3);
+}
+
+.driver-verification {
+    background: rgba(46, 204, 113, 0.05);
+    border: 1px dashed #2ecc71;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.driver-verification h4 {
+    margin: 0 0 10px 0;
+    color: #2ecc71;
+    font-size: 0.9rem;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 16px; /* Larger hit area for mobile thumbs */
+    background: var(--taxi-yellow);
+    color: var(--deep-blue);
+    border: none;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 10px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.auth-btn:active {
+    transform: scale(0.98); /* Tactile feedback on tap */
+}
+
+.auth-footer {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #bdc3c7;
+}
+
+/* --- THE MOBILE FIX --- */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px; /* More room for the form */
+        align-items: flex-start; /* Better for long forms so they don't cut off at top */
+    }
+
+    .auth-container {
+        padding: 20px; /* Less interior "wasted" space */
+        border-radius: 15px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+    }
+}

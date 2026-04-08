@@ -1,0 +1,50 @@
+/* Fleet Layout Reset */
+body, html {
+    margin: 0; padding: 0;
+    height: 100%; width: 100%;
+    background: #000b1a; font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.fleet-wrapper { position: relative; height: 100vh; width: 100vw; }
+
+#map { height: 100% !important; width: 100% !important; z-index: 1; }
+
+/* Stats Overlay Panel */
+.fleet-stats {
+    position: absolute; top: 20px; left: 20px; z-index: 1000;
+    background: rgba(0, 15, 30, 0.9); padding: 15px 25px;
+    border-radius: 12px; border: 2px solid #f1c40f;
+    display: flex; gap: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.stat { text-align: center; color: #fff; }
+.stat span { display: block; font-size: 1.6em; font-weight: 900; color: #f1c40f; }
+.stat.danger span { color: #ff4d4d; }
+
+/* Emergency Alert Box */
+.emergency-alerts {
+    position: absolute; top: 20px; right: 20px; z-index: 1000;
+    width: 280px;
+}
+
+.alert-box {
+    background: #2a0000; border: 1px solid #ff4d4d;
+    border-radius: 8px; padding: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    animation: pulse 2s infinite; color: #fff;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
+    70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.alert-box button {
+    background: #ff4d4d; color: white; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer;
+}
+
+/* Marker Clean-up */
+.leaflet-div-icon { background: transparent; border: none; }

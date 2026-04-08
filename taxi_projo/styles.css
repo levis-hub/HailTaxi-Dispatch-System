@@ -1,0 +1,233 @@
+:root{
+    --taxi-yellow: #f1c40f;
+    --dark-road: #2f4f4f;
+    --error-red: #e74c3c;
+    --white: #ffffff;
+    --bg-light: #f4f7f6;
+    --dark-theme: #1a1a2e;
+
+}
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.form-card{
+    background: var(--dark-theme);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px
+    rgba(0, 0, 0, 0.1) ;
+    width: 100%;
+    max-width: 400px;
+    border-top: 8px solid 
+    var(--taxi-yellow);
+
+}
+h2{
+    color: var(--taxi-yellow);
+    text-align: center;
+    margin-bottom: 10px;
+
+}
+p.subtitle{
+    text-align: center;
+    color: #61cb10;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-road);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Keeps everything inside the card */
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--taxi-yellow);
+}
+
+/* 4. The Driver Section Styling (Specific to Registration) */
+.driver-info-box {
+    background-color: #fffde7;
+    padding: 15px;
+    border: 1px dashed var(--taxi-yellow);
+    border-radius: 6px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.driver-info-box h4 {
+    margin-top: 0;
+    color: var(--dark-road);
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* 5. Buttons */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--dark-road);
+    color: var(--taxi-yellow);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #34495e;
+    transform: translateY(-2px);
+}
+
+/* 6. Footer Links */
+.footer-links {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.footer-links a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+/* --- DASHBOARD SPECIFIC STYLES --- */
+
+/* 1. The Grid Layout: This organizes your stats into columns automatically */
+.dashboard-grid {
+    display: grid;
+    /* This tells the browser: "Make as many columns as fit, but no smaller than 200px" */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 2. Stat Cards: Individual boxes for Active Trips, Revenue, etc. */
+.stat-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    /* A yellow stripe on the left to match the Taxi brand */
+    border-left: 5px solid var(--taxi-yellow);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+/* Styling the labels inside the cards (e.g., "Active Trips") */
+.stat-card h3 { 
+    margin: 0; 
+    color: #7f8c8d; 
+    font-size: 12px; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Styling the big numbers inside the cards */
+.stat-card p { 
+    margin: 10px 0 0; 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: var(--main-dark); 
+}
+
+/* 3. Action Menu: A vertical stack for navigation buttons */
+.action-menu {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* A label for the menu sections */
+.menu-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #95a5a6;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* 4. Alert List: For the "Recent Activity" section */
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activity-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #34495e;
+}
+
+/* Removes the border from the very last item in the list */
+.activity-item:last-child {
+    border-bottom: none;
+}
+/* --- PAYMENT & RATING SPECIFIC STYLES --- */
+
+/* 1. Success Message Styling */
+.success-icon {
+    font-size: 50px;
+    color: var(--accent-green);
+    margin-bottom: 10px;
+    text-align: center;
+    display: block; /* Centers the icon */
+}
+
+/* 2. Textarea Styling: Matches the look of your input and select fields */
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dfe6e9; /* Matches standard input borders */
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit; /* Ensures it uses the body font */
+    box-sizing: border-box; /* Prevents it from being wider than the card */
+    resize: vertical; /* Allows user to pull it down but not side-to-side */
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--taxi-yellow); /* Glows yellow on focus */
+}
+
+/* 3. Rating Layout: Ensures the dropdown is prominent */
+.rating-box {
+    text-align: center;
+    padding: 15px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,19 @@
+@media print {
+    /* Hide the web-only parts */
+    .no-print, .menu-trigger { display: none !important; }
+
+    /* Force the background to white for paper */
+    body { background: white !important; color: black !important; padding: 0; }
+    
+    .container { background: none !important; box-shadow: none !important; width: 100% !important; max-width: 100% !important; }
+    
+    /* Show the hidden header */
+    .pdf-only-header { display: block !important; margin-bottom: 20px; }
+
+    /* Make tables look like actual documents */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #333 !important; color: black !important; padding: 10px; }
+    
+    .stat-card { border: 1px solid #333 !important; background: #f9f9f9 !important; color: black !important; }
+    .stat-card h3 { color: black !important; }
+}

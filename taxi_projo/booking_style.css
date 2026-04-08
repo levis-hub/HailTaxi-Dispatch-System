@@ -1,0 +1,128 @@
+/* booking_style.css - Fluid & Mobile-First */
+
+/* Main layout wrapper */
+.booking-wrapper {
+    display: flex;
+    /* On Desktop: Side-by-side. On Mobile: Stacks vertically */
+    flex-direction: row; 
+    height: calc(100vh - 80px); 
+    width: 100%;
+    overflow: hidden; /* Prevents double scrollbars */
+}
+
+/* Side Panel: Entry details */
+.side-panel {
+    /* FLUID WIDTH: 420px on big screens, 100% on small ones */
+    width: 420px;
+    flex-shrink: 0; /* Prevents sidebar from squashing */
+    background: var(--card-bg);
+    border-right: 1px solid var(--primary);
+    padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 100;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    overflow-y: auto; /* Scrollable if form is long */
+}
+
+/* Map Section */
+#map {
+    flex-grow: 1;
+    height: 100%;
+    width: 100%;
+}
+
+/* Form Styling */
+.booking-form h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    color: var(--primary);
+}
+
+.route-input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* Adjusting icon position for fluid inputs */
+.route-input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%); /* Perfectly centered vertically */
+    margin-top: 10px; /* Offset for the label space */
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.route-input-group label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.route-input-group input {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(241, 196, 15, 0.3);
+    border-radius: 12px;
+    color: var(--text-color);
+    /* 16px prevents mobile "auto-zoom" */
+    font-size: 16px; 
+    box-sizing: border-box;
+    transition: border 0.3s;
+}
+
+.route-input-group input:focus {
+    border-color: var(--primary);
+    outline: none;
+    background: rgba(255,255,255,0.08);
+}
+
+/* Fare Summary Card */
+.fare-summary {
+    background: rgba(241, 196, 15, 0.1);
+    border: 1px dashed var(--primary);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.fare-summary h3 { 
+    margin: 5px 0; 
+    font-size: clamp(1.2rem, 4vw, 1.5rem); 
+}
+
+/* --- THE MOBILE RESPONSIVE FIX --- */
+@media (max-width: 768px) {
+    .booking-wrapper {
+        flex-direction: column; /* Stacks sidebar ON TOP of map */
+        height: auto; /* Allows page to grow with content */
+        overflow-y: visible;
+    }
+
+    .side-panel {
+        width: 100%; /* Full width on phone */
+        border-right: none;
+        border-bottom: 2px solid var(--primary);
+        padding: 20px;
+        order: 1; /* Form stays at top */
+    }
+
+    #map {
+        order: 2; /* Map stays at bottom */
+        height: 400px; /* Specific height so it doesn't disappear */
+        min-height: 300px;
+    }
+
+    .booking-form h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+}

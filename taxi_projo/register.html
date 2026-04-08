@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hail_Taxi_Org | Register</title>
+    <link rel="stylesheet" href="auth.css">
+    <style>
+        /* This is the key! Keep the driver section hidden at the start */
+        #driverFields {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed var(--amber-accent);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body> 
+    <div class="auth-container">   
+        <h2>Create An Account</h2>
+        <p class="subtitle">Join the fleet or start your journey!!</p>
+        
+        <form action="signup_handler.php" method="POST">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="fullname" placeholder="Levis Muasa" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="levis@example.com" required>
+            </div>
+            <div class="input-group"> 
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="0745643578" required>
+            </div>
+
+            <div class="input-group">
+                <label>Register as:</label>
+                <select name="role" id="roleSelect" onchange="toggleDriverFields()">
+                    <option value="Customer">Customer</option>
+                    <option value="Driver">Driver</option>
+                </select>
+            </div>
+
+            <div id="driverFields">
+                <h4 style="color: #ffcc00; margin-bottom: 10px;">Driver Verification Details</h4>
+                <div class="input-group">
+                    <label>National ID Number</label>
+                    <input type="text" id="nid" name="national_id" placeholder="e.g. 12345678">
+                </div>
+                <div class="input-group">
+                    <label>Driving License Number</label>
+                    <input type="text" id="dln" name="license_number" placeholder="DL-XXXXX">
+                </div>
+                <div class="input-group">
+                    <label>Vehicle Plate Number</label>
+                    <input type="text" id="vpn" name="plate_number" placeholder="KCX 123A">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Create Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign Up</button>
+        </form>
+    </div>
+
+    <script>
+    function toggleDriverFields() {
+        const role = document.getElementById("roleSelect").value;
+        const driverDiv = document.getElementById("driverFields");
+        
+        // Show or hide
+        if (role === "Driver") {
+            driverDiv.style.display = "block";
+            // Make fields required if registering as a driver
+            document.getElementById("nid").required = true;
+            document.getElementById("dln").required = true;
+            document.getElementById("vpn").required = true;
+        } else {
+            driverDiv.style.display = "none";
+            // Remove requirement if customer
+            document.getElementById("nid").required = false;
+            document.getElementById("dln").required = false;
+            document.getElementById("vpn").required = false;
+        }
+    }
+    </script>
+</body>
+</html>

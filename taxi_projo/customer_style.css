@@ -1,0 +1,165 @@
+/* customer_style.css - Fluid & Responsive Optimized */
+
+:root {
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #001c3d;
+    --primary: #f1c40f;
+    --accent: #001c3d;
+    --shadow: 0 10px 30px rgba(0, 28, 61, 0.1);
+}
+
+.dark-theme {
+    --bg-color: #000b1a;
+    --card-bg: #001633;
+    --text-color: #f1c40f;
+    --primary: #f1c40f;
+    --accent: #f1c40f;
+    --shadow: 0 10px 40px rgba(241, 196, 15, 0.2);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.4s ease;
+    /* Prevents horizontal scrolling on mobile */
+    overflow-x: hidden; 
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* FLUID PADDING: Shrinks from 8% down to 15px on mobile */
+    padding: 15px clamp(15px, 5vw, 8%); 
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-bottom: 2px solid rgba(0, 28, 61, 0.1); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.dark-theme .navbar {
+    border-bottom: 2px solid var(--primary);
+}
+
+.logo { 
+    font-size: clamp(1.2rem, 4vw, 1.5rem); 
+    font-weight: 800; 
+    color: var(--text-color); 
+}
+.logo span { color: var(--primary); }
+
+.nav-right { display: flex; align-items: center; gap: clamp(10px, 3vw, 20px); }
+
+/* --- Hero Section --- */
+.hero-section {
+    /* FLUID HEIGHT: Min-height ensures it grows if text is long on mobile */
+    min-height: 60vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px clamp(20px, 8vw, 8%);
+    background: linear-gradient(rgba(0, 28, 61, 0.2), rgba(0, 28, 61, 0.2)), url('taxi-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.hero-content h1 { 
+    /* FLUID TEXT: Big on desktop, smaller but readable on mobile */
+    font-size: clamp(2rem, 8vw, 3.5rem); 
+    margin-bottom: 10px; 
+    color: var(--text-color); 
+    line-height: 1.2;
+}
+
+/* --- Action Cards: The "Clustering" Fix --- */
+.action-cards {
+    display: flex;
+    /* WRAP: This is the key. On mobile, cards drop to new lines */
+    flex-wrap: wrap; 
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    width: 100%;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    /* FLUID WIDTH: 200px on desktop, almost full-width on mobile */
+    width: clamp(140px, 45%, 200px); 
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 28, 61, 0.1); 
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.dark-theme .card {
+    border: 1px solid rgba(241, 196, 15, 0.3);
+}
+
+.card:hover { 
+    transform: translateY(-10px); 
+    background: var(--primary); 
+    color: #000b1a; 
+}
+
+.card i { 
+    font-size: clamp(1.8rem, 5vw, 2.5rem); 
+    margin-bottom: 15px; 
+    display: block; 
+    color: var(--primary);
+}
+
+.card:hover i { color: #000b1a; }
+
+/* --- THE MOBILE BREAKPOINTS --- */
+
+@media (max-width: 768px) {
+    .action-cards {
+        gap: 15px;
+        padding: 0 10px;
+    }
+    
+    .card {
+        /* Two cards per row on tablets/large phones */
+        width: calc(50% - 20px); 
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .hero-section {
+        padding: 40px 15px;
+    }
+
+    .card {
+        /* Single column for small phones like iPhone SE */
+        width: 100%; 
+        max-width: 300px;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 15px 20px;
+        gap: 20px;
+    }
+
+    .card i {
+        margin-bottom: 0;
+        font-size: 1.5rem;
+    }
+}

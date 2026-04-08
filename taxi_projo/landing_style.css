@@ -1,0 +1,148 @@
+/* landing-style.css - Fixed Mobile Navigation */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+
+:root {
+    --bg-dark: #000b1a;
+    --card-bg: #00162d;
+    --primary-yellow: #f1c40f;
+    --text-dim: #94a3b8;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 15px clamp(15px, 5vw, 8%); 
+    position: fixed; 
+    width: 100%; 
+    top: 0;
+    backdrop-filter: blur(10px); 
+    background: rgba(0, 11, 26, 0.9); 
+    z-index: 1000;
+}
+
+.logo { 
+    font-size: clamp(1.2rem, 4vw, 1.5rem); 
+    font-weight: 800; 
+    letter-spacing: -1px; 
+    flex-shrink: 0;
+}
+.logo span { color: var(--primary-yellow); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: white; 
+    margin-left: clamp(10px, 3vw, 30px); 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    transition: 0.3s; 
+}
+
+/* This class now handles your Login button visibility */
+.nav-login { 
+    background: var(--primary-yellow); 
+    color: #000 !important; 
+    padding: 8px 20px; 
+    border-radius: 8px; 
+}
+
+.nav-links a:hover:not(.nav-login) { color: var(--primary-yellow); }
+
+/* --- Hero Section --- */
+.hero {
+    display: flex; 
+    align-items: center; 
+    min-height: 100vh;
+    padding: 100px clamp(20px, 8vw, 8%) 50px; 
+    gap: 40px;
+}
+
+.hero-content { flex: 1.2; }
+.hero-content h1 { 
+    font-size: clamp(2.2rem, 8vw, 4rem); 
+    line-height: 1.1; 
+    font-weight: 800; 
+    margin-bottom: 20px; 
+}
+.hero-content h1 span { color: var(--primary-yellow); }
+.hero-content p { 
+    color: var(--text-dim); 
+    font-size: clamp(0.95rem, 2vw, 1.1rem); 
+    margin-bottom: 40px; 
+    line-height: 1.6; 
+}
+
+.hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+.btn-main, .btn-secondary { 
+    padding: 16px 30px; 
+    border-radius: 12px; 
+    text-decoration: none; 
+    font-weight: 800;
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+}
+.btn-main { background: var(--primary-yellow); color: #000; }
+.btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+
+.hero-image { flex: 1; display: flex; justify-content: center; }
+.hero-image img { 
+    width: 100%; 
+    max-width: 500px;
+    border-radius: 25px; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+}
+
+/* --- Features --- */
+.features {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; 
+    padding: 80px clamp(20px, 8vw, 8%);
+}
+.feature-card {
+    background: var(--card-bg); 
+    padding: clamp(25px, 5vw, 40px); 
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.03); 
+}
+
+/* --- THE MOBILE BREAKPOINTS --- */
+@media (max-width: 900px) {
+    .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+    .hero-image { order: -1; }
+    .hero-btns { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+    /* ONLY show the Login button, hide other nav links */
+    .nav-links a:not(.nav-login) {
+        display: none; 
+    }
+    
+    /* Center the login button on very small screens if needed */
+    .nav-links {
+        margin-left: auto;
+    }
+
+    .hero-content h1 {
+        line-height: 1.2;
+    }
+}

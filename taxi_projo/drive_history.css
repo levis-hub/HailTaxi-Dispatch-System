@@ -1,0 +1,111 @@
+/* drive_history.css - Deep Onyx & Gold Theme */
+
+:root {
+    --onyx: #000b1a;
+    --deep-blue: #00162d;
+    --taxi-yellow: #f1c40f;
+    --glass-white: rgba(255, 255, 255, 0.05);
+}
+
+/* --- VERTICAL SCROLLING: For the main page --- */
+.main-content {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--onyx);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.history-container {
+    padding: 10px;
+    animation: fadeIn 0.5s ease-in;
+    margin-bottom: 40px;
+}
+
+/* --- HORIZONTAL SCROLLING: For the table specifically --- */
+.table-wrapper {
+    background: var(--deep-blue);
+    border-radius: 15px;
+    border: 1px solid rgba(241, 196, 15, 0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    
+    /* The Magic Sauce for Horizontal Scroll */
+    overflow-x: auto; 
+    white-space: nowrap; /* Prevents text from wrapping to a new line */
+}
+
+table {
+    width: 100%;
+    min-width: 800px; /* Forces the table to be at least this wide so it scrolls instead of squashing */
+    border-collapse: collapse;
+    color: #ecf0f1;
+}
+
+thead tr {
+    background: var(--taxi-yellow);
+    color: var(--onyx);
+    text-align: left;
+}
+
+th {
+    padding: 18px 20px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.95em;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background: rgba(241, 196, 15, 0.05);
+}
+
+/* Cleanup for addresses */
+.addr {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+}
+
+.fare {
+    font-weight: 800;
+    color: var(--taxi-yellow);
+}
+
+/* Custom Scrollbar Styling (Onyx & Gold) */
+.table-wrapper::-webkit-scrollbar {
+    height: 8px; /* Horizontal scrollbar height */
+}
+.table-wrapper::-webkit-scrollbar-track {
+    background: var(--onyx);
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--taxi-yellow);
+    border-radius: 10px;
+}
+
+/* Status Pills */
+.status-pill {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75em;
+    font-weight: 900;
+    display: inline-block;
+}
+
+.status-pill.completed { background: #27ae60; color: white; }
+.status-pill.cancelled { background: #c0392b; color: white; }
+.status-pill.in-progress { background: #2980b9; color: white; }
+.status-pill.arrived { background: #f39c12; color: white; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
